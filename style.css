@@ -1,0 +1,30 @@
+:root { --accent: #9ae6c4; --bg: #14232a; --ink: #eef7f4; --card: #1c3039; --line: #49636b; }
+* { box-sizing: border-box; }
+body { margin:0; color:var(--ink); background:var(--bg); font: 1rem/1.7 system-ui,sans-serif; }
+header,main,footer { width:min(100% - 2.4rem,64rem); margin:auto; }
+header,nav { display:flex; align-items:center; flex-wrap:wrap; gap:1rem; }
+header { justify-content:space-between; border-bottom:1px solid var(--line); padding:1rem 0; }
+a { color:var(--accent); text-underline-offset:.24em; }
+.hero { display:flex; align-items:center; gap:clamp(1rem,5vw,4rem); padding:3rem 0; }
+.hero img { width:clamp(8rem,20vw,14rem); height:auto; border-radius:4px; }
+h1,h2,h3,p { margin:0 0 .65rem; }
+h1 { font-size:clamp(2.5rem,6vw,4.5rem); line-height:1.14; }
+h2 { margin:1.4rem 0 .8rem; color:var(--accent); }
+h3 { font-size:1.15rem; } .intro { font-size:1.25rem; max-width:32em; }
+.role,.date,small { color:var(--accent); } .date { margin:1.15rem 0 .2rem; }
+.layout { display:grid; grid-template-columns:1fr 2.3fr; gap:2.4rem; border-top:2px solid var(--accent); }
+ul { padding-left:1.3rem; } .works { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+article { padding:1.2rem; background:var(--card); border:1px solid var(--line); }
+footer { padding:2rem 0; }
+.theme1 h1,.theme1 h2 { font-family:Georgia,"Songti TC",serif; }
+.theme1 .works { grid-template-columns:1fr; } .theme1 article { border:0; border-left:3px solid var(--accent); }
+.theme2 .hero { flex-direction:row-reverse; justify-content:space-between; }
+.theme2 .date { font-family:monospace; } .theme2 article { border-top:3px solid var(--accent); }
+.theme3 .hero { padding:2rem; background:var(--card); margin:1.5rem 0; }
+.theme3 .layout { grid-template-columns:2.3fr 1fr; } .theme3 aside { order:2; }
+@media (max-width:700px) {
+  .hero,.theme2 .hero,.theme3 .hero { flex-direction:column; align-items:flex-start; padding:1.3rem 0; }
+  .theme3 .hero { padding:1rem; } .hero img { width:8rem; }
+  .layout,.theme3 .layout,.works { grid-template-columns:minmax(0,1fr); gap:.8rem; }
+  .theme3 aside { order:0; } nav { gap:.8rem; } .intro { font-size:1.05rem; }
+}
